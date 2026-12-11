@@ -1,5 +1,5 @@
-import * as uds from "./storage/user-data-storage.js?v=20261211zl";
-import { IndexedDbStorage } from "./storage/indexed-db-storage.js?v=20261211zl";
+import * as uds from "./storage/user-data-storage.js?v=20261211zm";
+import { IndexedDbStorage } from "./storage/indexed-db-storage.js?v=20261211zm";
 
 const legacy = new IndexedDbStorage();
 export const appState = { favorites: [], recent: [], playlists: [], mp3Played: [] };

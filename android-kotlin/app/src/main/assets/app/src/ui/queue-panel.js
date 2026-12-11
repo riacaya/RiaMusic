@@ -1,5 +1,5 @@
-import { subscribe, getState, clearQueue, setIndex, saveQueueAsPlaylist, setQueue, removeFromQueue } from "../queue.js?v=20261211zk";
-import { appState, saveState, toggleFavorite } from "../state.js?v=20261211zk";
+import { subscribe, getState, clearQueue, setIndex, saveQueueAsPlaylist, setQueue, removeFromQueue } from "../queue.js?v=20261211zl";
+import { appState, saveState, toggleFavorite } from "../state.js?v=20261211zl";
 
 export class QueuePanel {
   constructor(root, headerRoot = null) {
@@ -112,11 +112,13 @@ export class QueuePanel {
     this.root.querySelectorAll(".queue-item[data-q-index]").forEach(el => el.addEventListener("click", (e) => {
       if (e.target.closest("[data-q-del]") || e.target.closest("[data-q-fav]")) return;
       const i = Number(el.dataset.qIndex);
+      const closeMobile = () => { if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width:899px)').matches) this.root.classList.remove("show"); };
       if (this.activeTab === "queue") {
         const item = items[i];
         if (!item) return;
         setIndex(i);
         if (this.onPlayAt) this.onPlayAt(i, item);
+        closeMobile();
         return;
       }
       const list = (appState[this.activeTab] || []).map(x => this.mapSavedToQueueItem(x));
@@ -124,6 +126,7 @@ export class QueuePanel {
       if (!item) return;
       setQueue(list, i);
       if (this.onPlayAt) this.onPlayAt(i, item);
+      closeMobile();
     }));
 
     this.root.querySelectorAll("[data-q-fav]").forEach(btn => btn.addEventListener("click", async (e) => {
