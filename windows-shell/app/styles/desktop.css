@@ -24,7 +24,7 @@
   .top-actions .icon-btn{display:none}
   .top-actions .desktop-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;line-height:1}
   .top-actions .desktop-only-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;line-height:1}
-  .top-actions [data-action="queue"], .top-actions [data-action="menu"]{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;line-height:1}
+  .top-actions [data-action="queue"]{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;line-height:1}
 
   #player-stage{grid-column:1;grid-row:2;width:100%;margin:0}
 

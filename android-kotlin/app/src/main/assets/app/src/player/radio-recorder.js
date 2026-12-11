@@ -1,5 +1,5 @@
-import * as bridge from "../bridge/ria-bridge.js?v=20261211ze";
-import * as uds from "../storage/user-data-storage.js?v=20261211ze";
+import * as bridge from "../bridge/ria-bridge.js?v=20261211zf";
+import * as uds from "../storage/user-data-storage.js?v=20261211zf";
 
 const listeners = new Set();
 export function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }

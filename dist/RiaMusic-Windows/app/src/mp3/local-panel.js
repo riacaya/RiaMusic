@@ -1,4 +1,4 @@
-import { appState, toggleFavorite, restorePlaylists, createPlaylist, clearMp3Played, saveMp3PlayedAsPlaylist } from "../state.js?v=20261211zf";
+import { appState, toggleFavorite, restorePlaylists, createPlaylist, clearMp3Played, saveMp3PlayedAsPlaylist } from "../state.js?v=20261211zg";
 
 export class LocalPanelController {
   constructor({ source, library, elements, onPlay = () => {} }) {
