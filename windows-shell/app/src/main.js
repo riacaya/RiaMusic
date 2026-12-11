@@ -1,16 +1,17 @@
-import { initLocalData, fileSource, localLibrary } from "./app.js?v=20261211zg";
-import { renderHeader, renderPlayer, renderRail, renderRailHeader } from "./ui/player-view.js?v=20261211zg";
-import { LibraryPanel } from "./panels/library-panel.js?v=20261211zg";
-import { OverlayManager } from "./panels/overlay-manager.js?v=20261211zg";
-import { QueuePanel } from "./ui/queue-panel.js?v=20261211zg";
-import { AudioPlayer } from "./player/audio-player.js?v=20261211zg";
-import { loadMediaData } from "./data/data-loader.js?v=20261211zg";
-import { getWeather } from "./services/weather-service.js?v=20261211zg";
-import { restoreState, addRecent, addMp3Played, appState } from "./state.js?v=20261211zg";
-import { preferences } from "./preferences.js?v=20261211zg";
-import * as bridge from "./bridge/ria-bridge.js?v=20261211zg";
-import * as queue from "./queue.js?v=20261211zg";
-import { searchYouTube } from "./services/youtube-search.js?v=20261211zg";
+import { initLocalData, fileSource, localLibrary } from "./app.js?v=20261211zk";
+import { renderHeader, renderPlayer, renderRail, renderRailHeader } from "./ui/player-view.js?v=20261211zk";
+import { LibraryPanel } from "./panels/library-panel.js?v=20261211zk";
+import { OverlayManager } from "./panels/overlay-manager.js?v=20261211zk";
+import { QueuePanel } from "./ui/queue-panel.js?v=20261211zk";
+import { AudioPlayer } from "./player/audio-player.js?v=20261211zk";
+import { loadMediaData } from "./data/data-loader.js?v=20261211zk";
+import { getWeather } from "./services/weather-service.js?v=20261211zk";
+import { restoreState, addRecent, addMp3Played, appState, saveState } from "./state.js?v=20261211zk";
+import { RADIO } from "./data/media-data.js?v=20261211zk";
+import { preferences } from "./preferences.js?v=20261211zk";
+import * as bridge from "./bridge/ria-bridge.js?v=20261211zk";
+import * as queue from "./queue.js?v=20261211zk";
+import { searchYouTube } from "./services/youtube-search.js?v=20261211zk";
 
 const isApk = bridge.platform() === "android";
 if (isApk) document.body.classList.add("is-apk");
@@ -452,9 +453,14 @@ document.addEventListener("click", (e) => {
   }
 });
 
-// Initial state: daftar putar selalu dimuat dari recent (instalasi pertama boleh kosong)
+// Initial state: daftar putar selalu dimuat dari recent (instalasi pertama isi daftar radio)
 library.close();
-const recentQueue = (appState.recent || []).map(x => ({ ...x }));
+let recentQueue = (appState.recent || []).map(x => ({ ...x }));
+if (!recentQueue.length && Array.isArray(RADIO) && RADIO.length) {
+  recentQueue = RADIO.map(x => ({ ...x, type: "radio" }));
+  appState.recent = recentQueue.map(x => ({ ...x }));
+  try { await saveState(); } catch {}
+}
 if (recentQueue.length) {
   queue.setQueue(recentQueue, 0);
   playQueueItem(0, recentQueue[0]);

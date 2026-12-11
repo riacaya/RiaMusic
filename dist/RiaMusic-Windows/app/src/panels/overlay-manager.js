@@ -1,4 +1,4 @@
-import { preferences } from "../preferences.js?v=20261211zg";
+import { preferences } from "../preferences.js?v=20261211zk";
 
 const views = { about: ["About", "Informasi aplikasi RiaMusic"] };
 const isDesktopPanel = () => typeof window !== "undefined" && window.matchMedia("(min-width:900px)").matches;

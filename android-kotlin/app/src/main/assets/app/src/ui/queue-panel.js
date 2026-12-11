@@ -1,5 +1,5 @@
-import { subscribe, getState, clearQueue, setIndex, saveQueueAsPlaylist, setQueue, removeFromQueue } from "../queue.js?v=20261211zf";
-import { appState, saveState, toggleFavorite } from "../state.js?v=20261211zf";
+import { subscribe, getState, clearQueue, setIndex, saveQueueAsPlaylist, setQueue, removeFromQueue } from "../queue.js?v=20261211zj";
+import { appState, saveState, toggleFavorite } from "../state.js?v=20261211zj";
 
 export class QueuePanel {
   constructor(root, headerRoot = null) {
@@ -13,7 +13,7 @@ export class QueuePanel {
 
   mount() { this.render(); }
   tabLabel(tab) { if (tab === "queue") return "Daftar Putar"; if (tab === "favorites") return "Favorit"; return "Recent"; }
-  tabIcon(tab) { if (tab === "queue") return "\u2630"; if (tab === "favorites") return "\u2605"; return "\uD83D\uDD58"; }
+  tabIcon(tab) { if (tab === "queue") return "\uD83D\uDCDD"; if (tab === "favorites") return "\u2605"; return "\uD83D\uDD58"; }
 
   renderHeader() {
     if (!this.headerRoot) return;

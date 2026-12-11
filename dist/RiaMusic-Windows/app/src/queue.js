@@ -1,5 +1,5 @@
-import { createPlaylist } from "./state.js?v=20261211zg";
-import { IndexedDbStorage } from "./storage/indexed-db-storage.js?v=20261211zg";
+import { createPlaylist } from "./state.js?v=20261211zk";
+import { IndexedDbStorage } from "./storage/indexed-db-storage.js?v=20261211zk";
 
 const queueStorage = new IndexedDbStorage();
 let items = [];

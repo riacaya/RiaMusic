@@ -34,7 +34,10 @@
   #app-header .brand h1{font-size:1.4rem}
   #app-header .top-actions{margin-left:auto}
   #app-header .header-search{display:none !important}
-  #app-header .top-actions .mobile-search-btn{display:inline-flex}
+  #app-header .top-actions .hdr-search{display:inline-flex}
+  #app-header .top-actions .hdr-queue{display:inline-flex}
+  #app-header .top-actions .hdr-menu{display:inline-flex}
+  #app-header .top-actions .hdr-radio,#app-header .top-actions .hdr-yt{display:none !important}
   #player-stage{min-height:0}
   #panel-root .panel-shell{padding:14px 16px 24px}
   #player-stage[data-mode="radio"] .title{top:62%;font-size:clamp(1.35rem,6vw,2rem)}
