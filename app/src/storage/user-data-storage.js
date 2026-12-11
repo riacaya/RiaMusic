@@ -1,5 +1,5 @@
-import * as bridge from "../bridge/ria-bridge.js?v=20261211ze";
-import { IndexedDbStorage } from "./indexed-db-storage.js?v=20261211ze";
+import * as bridge from "../bridge/ria-bridge.js?v=20261211zf";
+import { IndexedDbStorage } from "./indexed-db-storage.js?v=20261211zf";
 
 const fallback = new IndexedDbStorage("riaMusicLibrary", "library");
 

@@ -31,9 +31,9 @@
 
 /* APK / Android mobile: rail drawer and header */
 .apk-rail-btn{display:none}
-body.is-apk .apk-rail-btn{display:inline-flex}
-body.is-apk #app-header .top-actions .icon-btn[data-action="menu"]{display:none}
-body.is-apk #app-header .top-actions .icon-btn[data-action="queue"]{display:inline-flex}
+body.is-apk .apk-rail-btn{display:none}
+body.is-apk #app-header .top-actions .icon-btn[data-action="menu"]{display:inline-flex !important}
+body.is-apk #app-header .top-actions .icon-btn[data-action="queue"]{display:inline-flex !important}
 body.is-apk #app-rail{display:flex;position:fixed;top:0;right:0;left:auto;bottom:0;width:min(82vw,300px);max-width:320px;z-index:80;flex-direction:column;padding:12px 10px;background:color-mix(in srgb,var(--panel) 78%, #24343f);border-left:1px solid var(--line);border-right:0;box-shadow:-8px 0 30px rgba(0,0,0,.45);transform:translateX(105%);transition:transform .2s ease;overflow:auto}
 body.is-apk #app-rail .rail-inner{display:flex;flex-direction:column;gap:6px}
 body.is-apk #app-rail .rail-btn{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:12px 14px;border-radius:12px;background:transparent;color:var(--text);font:inherit;width:100%}
