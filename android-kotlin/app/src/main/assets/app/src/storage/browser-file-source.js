@@ -1,5 +1,5 @@
-import { FileSource } from "./file-source.js?v=20261211zc";
-import * as bridge from "../bridge/ria-bridge.js?v=20261211zc";
+import { FileSource } from "./file-source.js?v=20261211ze";
+import * as bridge from "../bridge/ria-bridge.js?v=20261211ze";
 
 const AUDIO_EXTENSIONS = /\.(mp3|m4a|aac|wav|ogg|oga|flac|opus)$/i;
 const VIDEO_EXTENSIONS = /\.(mp4|webm|ogv|mov|m4v|mkv|avi)$/i;

@@ -1,10 +1,10 @@
-import { renderMp3Panel } from "./mp3-panel-view.js?v=20261211zc";
-import { localPanel, localLibrary, fileSource, storage } from "../app.js?v=20261211zc";
-import { renderPanelView } from "./panel-views.js?v=20261211zc";
-import { RADIO, YT } from "../data/media-data.js?v=20261211zc";
-import { appState, toggleFavorite } from "../state.js?v=20261211zc";
-import { renderVideoPanel } from "./video-panel-view.js?v=20261211zc";
-import { preferences } from "../preferences.js?v=20261211zc";
+import { renderMp3Panel } from "./mp3-panel-view.js?v=20261211ze";
+import { localPanel, localLibrary, fileSource, storage } from "../app.js?v=20261211ze";
+import { renderPanelView } from "./panel-views.js?v=20261211ze";
+import { RADIO, YT } from "../data/media-data.js?v=20261211ze";
+import { appState, toggleFavorite } from "../state.js?v=20261211ze";
+import { renderVideoPanel } from "./video-panel-view.js?v=20261211ze";
+import { preferences } from "../preferences.js?v=20261211ze";
 
 const FALLBACK_ARTWORK="./src/assets/ria-music.svg";
 const videoThumbnail= file => new Promise(resolve=>{

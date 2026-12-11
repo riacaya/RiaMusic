@@ -1,4 +1,4 @@
-import { StorageContract } from "./storage-contract.js?v=20261211zd";
+import { StorageContract } from "./storage-contract.js?v=20261211ze";
 
 export class IndexedDbStorage extends StorageContract {
   constructor(name = "riaMusicLibrary", store = "library") {
