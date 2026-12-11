@@ -1,0 +1,15 @@
+{
+  "name": "RiaMusic",
+  "short_name": "RiaMusic",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "scope": "./",
+  "orientation": "any",
+  "theme_color": "#0b1110",
+  "background_color": "#08110e",
+  "icons": [{
+    "src": "./src/assets/ria-music.svg",
+    "sizes": "any",
+    "type": "image/svg+xml"
+  }]
+}

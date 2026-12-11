@@ -3,16 +3,16 @@
 .body-card .primary{width:100%;padding:12px 14px;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));border-radius:14px;background:var(--accent);color:#061006;font-weight:800;text-align:center;box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 18%,transparent)}.body-card .primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
 #player-stage.video-idle .controls{opacity:0;pointer-events:none;transition:opacity .25s ease}
 #player-stage[data-mode="video"] .controls{transition:opacity .25s ease}
-#videoProgress{display:none;flex:1 1 140px;min-width:80px;width:auto;height:4px;margin:0;accent-color:var(--accent);cursor:pointer;background:transparent}
+#videoProgress{display:none;flex:1 1 140px;min-width:80px;width:auto;height:6px;margin:0;accent-color:var(--accent);cursor:pointer;background:transparent;border-radius:999px}
 #player-stage[data-mode="video"] #videoProgress,#player-stage[data-mode="audio"] #videoProgress,#player-stage[data-mode="radio"] #videoProgress{display:block}
 #videoTime{display:none;color:var(--muted);font-size:.72rem;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,.45);min-width:84px;text-align:center}
 #player-stage[data-mode="video"] #videoTime,#player-stage[data-mode="audio"] #videoTime,#player-stage[data-mode="radio"] #videoTime{display:inline-block}
 #player-stage[data-mode="radio"] #videoProgress,#player-stage[data-mode="radio"] #videoTime{display:none}
 #player-stage[data-mode="video"] .controls .ctrl:nth-child(1),#player-stage[data-mode="video"] .controls .ctrl:nth-child(2),#player-stage[data-mode="video"] .controls .ctrl:nth-child(4),#player-stage[data-mode="video"] .controls .ctrl:nth-child(5){display:block}
 @media (max-width:899px){
-  #player-stage .controls{flex-wrap:wrap;gap:6px;padding:8px 6px}
+  #player-stage .controls{flex-wrap:wrap;gap:6px;padding:6px 2px}
   #videoProgress{order:20;flex:1 1 100%;width:100%;min-width:0;height:5px}
   #videoTime{order:21;font-size:.68rem;min-width:auto;margin-left:2px}
   #player-stage .controls .vol{order:22;margin-left:auto}
-  #player-stage .controls [data-action="fullscreen"]{order:9}
+  #player-stage .controls [data-action="fullscreen"]{order:23}
 }

@@ -1,0 +1,1 @@
+export function renderVideoPanel(){return `<div class="panel-shell"><header><button data-close>&larr;</button><h2>Video Lokal</h2><button class="panel-add" type="button" data-pick-video-files aria-label="Open video">+</button></header><div class="video-library"><div class="video-list" data-video-list><p class="panel-hint">Belum ada video lokal.</p></div></div></div>`}

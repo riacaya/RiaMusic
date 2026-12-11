@@ -1,0 +1,67 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Logs / temp
+*.log
+*.tmp
+tmp/
+temp/
+
+# Node (jika digunakan lagi untuk tooling lokal)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Arsip lokal lama (jangan diunggah ke repo GitHub)
+_archive/
+
+# Android / Gradle build output
+**/.gradle/
+**/build/
+**/captures/
+**/.externalNativeBuild/
+**/.cxx/
+local.properties
+*.iml
+
+# Windows/.NET build output
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# Windows shell build artifacts (distribusikan via landing/download, bukan source)
+windows-shell/RiaMusic.exe
+windows-shell/Microsoft.Web.WebView2*.dll
+windows-shell/runtimes/
+windows-shell/tools/shell-libs/
+
+# WebView2 user data / profil lokal (jangan commit)
+**/WebView2/
+
+# App build artifacts (opsional; aktifkan jika tidak ingin commit hasil bundel)
+# app/dist/
+
+# Paket rilis besar di landing/download: pertimbangkan Git LFS atau GitHub Releases
+# jika file melebihi batas GitHub. Hapus tanda # di bawah bila ingin mengabaikan binari rilis:
+# landing/download/*.apk
+# landing/download/*.zip
+# landing/download/*.exe
+# landing/download/*.msix
+
+# Keystore / signing / secret
+*.keystore
+*.jks
+keystore.properties
+signing.properties
+secrets/
+**/google-services.json
+.env
+.env.*

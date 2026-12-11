@@ -1,0 +1,8 @@
+/* Minimal scrollbar for desktop and mobile panel lists. */
+html,body,#panel-root,#overlay-root,#queue-panel,.panel-shell,.media-list,.local-list,.video-list,.settings-cards,.queue-list,.library-body{
+  scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb,var(--accent) 55%,transparent) transparent;
+}
+html::-webkit-scrollbar,body::-webkit-scrollbar,#panel-root::-webkit-scrollbar,#overlay-root::-webkit-scrollbar,#queue-panel::-webkit-scrollbar,.panel-shell::-webkit-scrollbar,.media-list::-webkit-scrollbar,.local-list::-webkit-scrollbar,.video-list::-webkit-scrollbar,.settings-cards::-webkit-scrollbar,.queue-list::-webkit-scrollbar,.library-body::-webkit-scrollbar{width:3px;height:3px}
+html::-webkit-scrollbar-track,body::-webkit-scrollbar-track,#panel-root::-webkit-scrollbar-track,#overlay-root::-webkit-scrollbar-track,#queue-panel::-webkit-scrollbar-track,.panel-shell::-webkit-scrollbar-track,.media-list::-webkit-scrollbar-track,.local-list::-webkit-scrollbar-track,.video-list::-webkit-scrollbar-track,.settings-cards::-webkit-scrollbar-track,.queue-list::-webkit-scrollbar-track,.library-body::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb,#panel-root::-webkit-scrollbar-thumb,#overlay-root::-webkit-scrollbar-thumb,#queue-panel::-webkit-scrollbar-thumb,.panel-shell::-webkit-scrollbar-thumb,.media-list::-webkit-scrollbar-thumb,.local-list::-webkit-scrollbar-thumb,.video-list::-webkit-scrollbar-thumb,.settings-cards::-webkit-scrollbar-thumb,.queue-list::-webkit-scrollbar-thumb,.library-body::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 55%,transparent);border-radius:999px}

@@ -1,15 +1,16 @@
-import { initLocalData, fileSource, localLibrary } from "./app.js";
-import { renderHeader, renderPlayer, renderRail, renderRailHeader } from "./ui/player-view.js?v=20261120w";
-import { LibraryPanel } from "./panels/library-panel.js?v=20261120w";
-import { OverlayManager } from "./panels/overlay-manager.js?v=20261120w";
-import { QueuePanel } from "./ui/queue-panel.js";
-import { AudioPlayer } from "./player/audio-player.js";
-import { loadMediaData } from "./data/data-loader.js?v=20261120w";
-import { getWeather } from "./services/weather-service.js?v=weather2";
-import { restoreState, addRecent, addMp3Played } from "./state.js";
-import { preferences } from "./preferences.js";
-import * as bridge from "./bridge/ria-bridge.js";
-import * as queue from "./queue.js?v=20261120w";
+import { initLocalData, fileSource, localLibrary } from "./app.js?v=20261211zd";
+import { renderHeader, renderPlayer, renderRail, renderRailHeader } from "./ui/player-view.js?v=20261211zd";
+import { LibraryPanel } from "./panels/library-panel.js?v=20261211zd";
+import { OverlayManager } from "./panels/overlay-manager.js?v=20261211zd";
+import { QueuePanel } from "./ui/queue-panel.js?v=20261211zd";
+import { AudioPlayer } from "./player/audio-player.js?v=20261211zd";
+import { loadMediaData } from "./data/data-loader.js?v=20261211zd";
+import { getWeather } from "./services/weather-service.js?v=20261211zd";
+import { restoreState, addRecent, addMp3Played, appState } from "./state.js?v=20261211zd";
+import { preferences } from "./preferences.js?v=20261211zd";
+import * as bridge from "./bridge/ria-bridge.js?v=20261211zd";
+import * as queue from "./queue.js?v=20261211zd";
+import { searchYouTube } from "./services/youtube-search.js?v=20261211zd";
 
 const isApk = bridge.platform() === "android";
 if (isApk) document.body.classList.add("is-apk");
@@ -31,7 +32,9 @@ const videoProgress = document.createElement("input");
 videoProgress.type = "range"; videoProgress.id = "videoProgress"; videoProgress.min = "0"; videoProgress.max = "1000"; videoProgress.value = "0"; videoProgress.title = "Posisi video";
 const videoTime = document.createElement("span");
 videoTime.id = "videoTime"; videoTime.textContent = "00:00 / 00:00";
-document.querySelector("#player-stage .controls .vol").before(videoTime, videoProgress, fullscreenButton);
+const vol = document.querySelector("#player-stage .controls .vol");
+vol.before(videoTime, videoProgress);
+vol.after(fullscreenButton);
 const formatTime = seconds => { if (!Number.isFinite(seconds) || seconds < 0) return "00:00"; const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60); return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; };
 videoProgress.addEventListener("input", () => {
   const stage = document.querySelector("#player-stage");
@@ -74,7 +77,7 @@ getWeather().then(w => { document.querySelector("#city").textContent = w.city; d
 const mediaData = await loadMediaData();
 const audioPlayer = new AudioPlayer(document.querySelector("#audio"), { playButton: document.querySelector("#play"), bars: [...document.querySelectorAll("#eq span")] });
 
-const radioRecorderMod = await import("./player/radio-recorder.js?v=20261120w");
+const radioRecorderMod = await import("./player/radio-recorder.js?v=20261211t");
 radioRecorderMod.loadRecordings().catch(() => {});
 window.__riaRadioRecorder = radioRecorderMod;
 
@@ -227,11 +230,49 @@ async function playQueueItem(index, item) {
 queuePanel.onPlayAt = (i, item) => playQueueItem(i, item);
 queuePanel.mount();
 
+const ytSearchInput = document.querySelector("#ytSearchInput");
+const ytSearchBtn = document.querySelector("#ytSearchBtn");
+const doHeaderYtSearch = async () => {
+  const q = (ytSearchInput?.value || "").trim();
+  if (!q) return;
+  const prev = ytSearchBtn?.textContent;
+  if (ytSearchBtn) { ytSearchBtn.disabled = true; ytSearchBtn.textContent = "..."; }
+  try {
+    const results = await searchYouTube(q, { limit: 20 });
+    const items = (results || []).map(x => {
+      if (!x) return null;
+      if (x.type === "yt-playlist") return { ...x, type: "yt", playlist: x.playlistId || x.playlist || "", title: x.title || "Playlist YouTube", desc: x.uploader || "YouTube", image: x.image || "" };
+      return { ...x, type: "yt", videoId: x.videoId || "", title: x.title || "Video", desc: x.uploader || "YouTube", image: x.image || "" };
+    }).filter(x => x && (x.videoId || x.playlist));
+    if (!items.length) { alert("Tidak ada hasil untuk pencarian ini."); return; }
+    queue.setQueue(items, 0);
+    queuePanel.activeTab = "queue";
+    queuePanel.filter = "";
+    queuePanel.render();
+    await playQueueItem(0, items[0]);
+    document.querySelector("#queue-panel")?.classList.add("show");
+  } catch (e) {
+    console.warn("YouTube search failed", e);
+    alert("Pencarian YouTube gagal. Coba lagi.");
+  } finally {
+    if (ytSearchBtn) { ytSearchBtn.disabled = false; ytSearchBtn.textContent = prev || "🔍"; }
+  }
+};
+ytSearchBtn?.addEventListener("click", doHeaderYtSearch);
+ytSearchInput?.addEventListener("keydown", (e) => { if (e.key === "Enter") doHeaderYtSearch(); });
+
 // Events from library panel
 document.querySelector("#panel-root").addEventListener("play-queue-index", (e) => {
   const i = e.detail?.index ?? 0;
   const item = queue.getItems()[i];
-  if (item) playQueueItem(i, item);
+  if (item) {
+    queuePanel.activeTab = "queue";
+    queuePanel.filter = "";
+    queuePanel.render();
+    library.close();
+    playQueueItem(i, item);
+    document.querySelector("#queue-panel")?.classList.add("show");
+  }
 });
 
 // Overlays: record / menu navigation
@@ -239,7 +280,42 @@ document.querySelector("#overlay-root").addEventListener("record-radio", () => d
 document.querySelector("#overlay-root").addEventListener("play-url", (event) => { playUrl(event.detail); overlays.close(); });
 document.querySelector("#overlay-root").addEventListener("open-library", (event) => { library.open(event.detail || "mp3"); });
 document.querySelector("#overlay-root").addEventListener("open-overlay", (event) => { overlays.open(event.detail); });
-document.querySelector("#overlay-root").addEventListener("add-local", () => { library.addLocalFolder(); });
+document.querySelector("#overlay-root").addEventListener("add-local", async () => { 
+  const rows = await library.addLocalFolder(); 
+  if (rows && rows.length) {
+    queuePanel.activeTab = "queue";
+    queuePanel.filter = "";
+    queuePanel.render();
+    overlays.close();
+    await playQueueItem(0, rows[0]);
+    document.querySelector("#queue-panel")?.classList.add("show");
+  }
+});
+document.querySelector("#overlay-root").addEventListener("load-radio", async () => { await loadMediaToQueue("radio"); });
+document.querySelector("#overlay-root").addEventListener("load-yt", async () => { await loadMediaToQueue("yt"); });
+document.querySelector("#overlay-root").addEventListener("yt-search-query", async (e) => {
+  const q = (e.detail || "").trim();
+  if (!q) return;
+  try {
+    const results = await searchYouTube(q, { limit: 20 });
+    const items = (results || []).map(x => {
+      if (!x) return null;
+      if (x.type === "yt-playlist") return { ...x, type: "yt", playlist: x.playlistId || x.playlist || "", title: x.title || "Playlist YouTube", desc: x.uploader || "YouTube", image: x.image || "" };
+      return { ...x, type: "yt", videoId: x.videoId || "", title: x.title || "Video", desc: x.uploader || "YouTube", image: x.image || "" };
+    }).filter(x => x && (x.videoId || x.playlist));
+    if (!items.length) { alert("Tidak ada hasil untuk pencarian ini."); return; }
+    queue.setQueue(items, 0);
+    queuePanel.activeTab = "queue";
+    queuePanel.filter = "";
+    queuePanel.render();
+    overlays.close();
+    await playQueueItem(0, items[0]);
+    document.querySelector("#queue-panel")?.classList.add("show");
+  } catch (err) {
+    console.warn("YouTube search failed", err);
+    alert("Pencarian YouTube gagal. Coba lagi.");
+  }
+});
 document.querySelector("#overlay-root").addEventListener("open-queue", () => { document.querySelector("#queue-panel")?.classList.add("show"); });
 
 // Legacy/direct events still used
@@ -317,17 +393,47 @@ function openRailDrawer() {
 }
 function closeRailDrawer() {
   document.body.classList.remove("rail-drawer-open");
+  document.body.classList.remove("menu-drawer-open");
 }
 function toggleRailDrawer() {
   document.body.classList.toggle("rail-drawer-open");
 }
-function handleNavClick(event) {
+async function loadMediaToQueue(kind) {
+  const rows = kind === "radio" ? (mediaData?.radio || []) : (mediaData?.youtube || []);
+  const type = kind === "radio" ? "radio" : "yt";
+  const items = rows.map(x => ({ ...x, type }));
+  if (!items.length) { alert(kind === "radio" ? "Daftar radio kosong." : "Daftar YouTube kosong."); return; }
+  queue.setQueue(items, 0);
+  queuePanel.activeTab = "queue";
+  queuePanel.filter = "";
+  queuePanel.render();
+  await playQueueItem(0, items[0]);
+  document.querySelector("#queue-panel")?.classList.add("show");
+}
+
+async function handleNavClick(event) {
+  if (event.target.closest("[data-action=open-search]")) { closeRailDrawer(); overlays.open("search"); return; }
+  if (event.target.closest("[data-action=close-rail]")) { closeRailDrawer(); return; }
+  if (event.target.closest("[data-action=open-menu]")) { document.body.classList.toggle("menu-drawer-open"); return; }
   if (event.target.closest("[data-action=open-rail]")) { toggleRailDrawer(); return; }
   if (event.target.closest("[data-action=close-rail]")) { closeRailDrawer(); return; }
   if (event.target.closest("[data-action=rail-toggle]")) { document.body.classList.toggle("rail-expanded"); return; }
-  if (event.target.closest("[data-action=add-local]")) { closeRailDrawer(); library.addLocalFolder(); return; }
+  if (event.target.closest("[data-action=add-local]")) { 
+    closeRailDrawer(); 
+    const rows = await library.addLocalFolder(); 
+    if (rows && rows.length) {
+      queuePanel.activeTab = "queue";
+      queuePanel.filter = "";
+      queuePanel.render();
+      await playQueueItem(0, rows[0]);
+      document.querySelector("#queue-panel")?.classList.add("show");
+    }
+    return; 
+  }
+  if (event.target.closest("[data-action=load-radio]")) { closeRailDrawer(); await loadMediaToQueue("radio"); return; }
+  if (event.target.closest("[data-action=load-yt]")) { closeRailDrawer(); await loadMediaToQueue("yt"); return; }
   if (event.target.closest("[data-action=queue]")) { closeRailDrawer(); toggleQueueMobile(); return; }
-  if (event.target.closest("[data-action=menu]")) { overlays.open("menu"); return; }
+  if (event.target.closest("[data-action=menu]")) { const open = !document.body.classList.contains("menu-drawer-open"); closeRailDrawer(); if (open) document.body.classList.add("menu-drawer-open"); return; }
   const lib = event.target.closest("[data-open='library']");
   if (lib) { const tab = lib.dataset.tab || "mp3"; remember("libTab", tab); closeRailDrawer(); library.open(tab); return; }
   const ov = event.target.closest("[data-open='overlay']");
@@ -337,6 +443,10 @@ document.querySelector("#app-header").addEventListener("click", handleNavClick);
 document.querySelector("#app-rail")?.addEventListener("click", handleNavClick);
 document.querySelector("#rail-header")?.addEventListener("click", handleNavClick);
 document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-action=close-rail]")) { closeRailDrawer(); return; }
+  if (document.body.classList.contains("menu-drawer-open") && !e.target.closest("#app-rail") && !e.target.closest("[data-action=open-menu]") && !e.target.closest("[data-action=menu]")) {
+    document.body.classList.remove("menu-drawer-open");
+  }
   if (document.body.classList.contains("rail-drawer-open") && !e.target.closest("#app-rail") && !e.target.closest("[data-action=open-rail]")) {
     closeRailDrawer();
   }

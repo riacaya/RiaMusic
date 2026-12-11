@@ -1,0 +1,8 @@
+/* Soft equalizer: thin rounded lines with restrained motion and glow. */
+.eq{left:8px;right:8px;bottom:82px;height:50%;align-items:center;justify-content:space-between;gap:0;opacity:.58;filter:none}
+.eq span{flex:0 0 1px;max-width:1px;min-width:1px;width:1px;height:12px;max-height:100%;border-radius:999px;background:linear-gradient(180deg,transparent 0%, color-mix(in srgb,var(--accent) 55%,transparent) 18%, var(--accent) 50%, color-mix(in srgb,var(--accent) 55%,transparent) 82%, transparent 100%);box-shadow:0 0 4px color-mix(in srgb,var(--accent) 22%,transparent);transform-origin:center;will-change:height;transition:height .055s linear;animation:none!important}
+#player-stage:not(.playing) .eq span{opacity:.38}
+@keyframes eqSoftPulse{0%{transform:scaleY(.68);opacity:.55}55%{transform:scaleY(1);opacity:.9}100%{transform:scaleY(.76);opacity:.68}}
+@media (prefers-reduced-motion:reduce){.eq span{animation:none}}
+
+@media (min-width:900px){ #player-stage .eq,.eq{left:25% !important;right:25% !important;width:auto !important;} }

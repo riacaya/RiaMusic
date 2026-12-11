@@ -5,17 +5,19 @@
   #panel-root{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;touch-action:none}
   #panel-root .panel-shell{height:100dvh;max-height:100dvh;overflow-y:auto!important;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:24px}
   #panel-root .panel-menu{padding-bottom:24px;touch-action:pan-y}
-  #overlay-root{padding:0;align-items:stretch;justify-content:stretch}
-  #overlay-root .panel-shell{width:100%;max-width:none;height:100dvh;max-height:100dvh;margin:0;border-radius:0;overflow:auto}
-  #queue-panel{box-sizing:border-box}
-  #queue-panel.show .queue-shell{height:100dvh;max-height:100dvh;overflow:auto}
+  #overlay-root{padding:16px;align-items:center;justify-content:center}
+  #overlay-root .panel-shell{width:min(100%,430px);max-width:430px;height:auto;max-height:calc(100dvh - 32px);margin:0 auto;border-radius:16px;overflow:auto}
+  #queue-panel{box-sizing:border-box;align-self:flex-start}
+  #queue-panel.show .queue-shell{height:auto;max-height:100dvh;overflow:auto}
   #app-header .brand{flex:1 1 auto;min-width:0}
   #app-header .brand img{width:46px;height:46px;flex:0 0 46px}
   #app-header .brand h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #app-header .top-actions{display:flex;flex:0 0 auto;margin-left:auto;gap:3px}
   #app-header .top-actions .icon-btn{width:42px;height:42px;flex:0 0 42px;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1;font-size:1.2rem;border-radius:50%;background:var(--panel2);color:var(--accent)}
+  #app-header .top-actions .desktop-menu-btn{display:none}
+  #app-header .top-actions .apk-rail-btn{display:none}
   #app-header .top-actions .language-toggle{height:42px;min-width:38px;padding:0 8px;border:1px solid var(--line);border-radius:50%;background:var(--panel2);color:var(--accent)}
-  #player-stage .controls{left:8px;right:8px;bottom:8px;gap:6px;padding:6px 4px;background:transparent;border:none;border-radius:0;flex-wrap:wrap;justify-content:center}
+  #player-stage .controls{left:8px;right:8px;bottom:8px;gap:6px;padding:6px 2px;background:transparent;border:none;border-radius:0;flex-wrap:wrap;justify-content:center}
   #player-stage .controls .ctrl{width:34px;height:34px;min-width:34px;flex:0 0 34px;padding:0}
   #player-stage .controls .play{width:44px;height:44px;min-width:44px;flex:0 0 44px;aspect-ratio:1;border-radius:50%}
   #player-stage .vol{min-width:0;flex:0 1 110px;margin-left:0}
@@ -47,3 +49,25 @@ body.is-apk .rail-drawer-header{display:grid;grid-template-columns:32px 1fr 32px
 body.is-apk .rail-drawer-header h2{margin:0;font-size:.95rem;gap:6px;display:flex;align-items:center;justify-content:center;text-align:center}
 body.is-apk .rail-drawer-header .panel-title-icon{font-size:1rem}
 body.is-apk .rail-drawer-header .rail-drawer-close{width:32px;height:32px;border-radius:50%;background:var(--panel2);color:var(--accent);font-size:1.3rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;border:0;padding:0;justify-self:end}
+
+@media (max-width:899px){ #panel-root{padding:16px;} #panel-root.show{display:flex;align-items:center;justify-content:center} #panel-root .panel-shell{width:min(100%,430px);max-width:430px;height:auto;max-height:calc(100dvh - 32px);margin:0 auto;border-radius:16px;overflow:auto} }
+
+@media (max-width:899px){ #queue-panel .queue-panel-header{display:grid !important;} }
+
+@media (max-width:899px){
+  #app-rail{display:flex;position:fixed;top:0;right:0;left:auto;bottom:0;width:min(82vw,300px);max-width:320px;z-index:80;flex-direction:column;padding:12px 10px;background:color-mix(in srgb,var(--panel) 78%, #24343f);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.45);transform:translateX(105%);transition:transform .2s ease;overflow:auto}
+  body.menu-drawer-open #app-rail, body.rail-drawer-open #app-rail{transform:translateX(0)}
+  body.menu-drawer-open::before, body.rail-drawer-open::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:75}
+  #app-rail .rail-inner{display:flex;flex-direction:column;gap:6px}
+  #app-rail .rail-btn{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:12px 14px;border-radius:12px;background:transparent;color:var(--text);font:inherit;width:100%}
+  #app-rail .rail-btn:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  #app-rail .rail-icon{font-size:1.35rem;line-height:1;width:24px;text-align:center;flex:0 0 24px}
+  #app-rail .rail-label{display:inline;font-size:1rem;line-height:1.2}
+  #app-rail .rail-drawer-header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;margin:0 0 10px;padding:4px 2px 10px;border-bottom:1px solid var(--line)}
+  #app-rail .rail-drawer-header h2{margin:0;font-size:1rem;text-align:center}
+  #app-rail .rail-btn, #app-rail .rail-btn *{background-color:transparent}
+}
+
+@media (max-width:899px){ #app-rail .rail-drawer-close{width:36px;height:36px;border-radius:999px !important;background:var(--panel2);color:var(--accent);border:0;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;line-height:1;padding:0;} }
+
+@media (max-width:899px){ #app-header .top-actions .desktop-only-btn{display:none !important;} }
