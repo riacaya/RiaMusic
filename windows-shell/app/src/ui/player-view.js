@@ -32,6 +32,21 @@ export function renderPlayer(root) {
       <div class="disc"><img id="cover" alt="cover" src="./src/assets/ria-music.svg"></div>
       <h2 class="title" id="title">RiaMusic</h2><p class="desc" id="desc">Ready to play</p><div class="eq" id="eq">${Array.from({length:96},(_,i)=>`<span style="--n:${i}"></span>`).join("")}</div>
     </div>
-    <div class="controls"><button class="ctrl radio-record" data-action="record" aria-label="Record radio" title="Record radio">&#9210;</button><button class="ctrl" data-action="shuffle">&#8644;</button><button class="ctrl" data-action="previous">&#9198;</button><button class="ctrl play" id="play" data-action="toggle">&#9654;</button><button class="ctrl" data-action="next">&#9197;</button><button class="ctrl" data-action="repeat">&#8635;</button><div class="vol"><button class="ctrl" data-action="mute" id="mute">&#128266;</button><input id="volume" type="range" min="0" max="100" value="82"></div></div>
+    <div class="controls">
+  <div class="ctrl-row ctrl-row-progress">
+    <input type="range" id="videoProgress" min="0" max="1000" value="0" title="Posisi video">
+    <span id="videoTime">00:00 / 00:00</span>
+  </div>
+  <div class="ctrl-row ctrl-row-buttons">
+    <button class="ctrl radio-record" data-action="record" aria-label="Record radio" title="Record radio">&#9210;</button>
+    <button class="ctrl" data-action="shuffle">&#8644;</button>
+    <button class="ctrl" data-action="previous">&#9198;</button>
+    <button class="ctrl play" id="play" data-action="toggle">&#9654;</button>
+    <button class="ctrl" data-action="next">&#9197;</button>
+    <button class="ctrl" data-action="repeat">&#8635;</button>
+    <div class="vol"><button class="ctrl" data-action="mute" id="mute">&#128266;</button><input id="volume" type="range" min="0" max="100" value="82"></div>
+    <button class="ctrl" data-action="fullscreen" id="fullscreenBtn" aria-label="Layar penuh" title="Layar penuh">&#9974;</button>
+  </div>
+</div>
     <audio id="audio" playsinline></audio><audio id="streamAudio" playsinline crossorigin="anonymous"></audio>`;
 }

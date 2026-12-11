@@ -71,3 +71,37 @@ body.is-apk .rail-drawer-header .rail-drawer-close{width:32px;height:32px;border
 @media (max-width:899px){ #app-rail .rail-drawer-close{width:36px;height:36px;border-radius:999px !important;background:var(--panel2);color:var(--accent);border:0;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;line-height:1;padding:0;} }
 
 @media (max-width:899px){ #app-header .top-actions .desktop-only-btn{display:none !important;} }
+
+
+/* Controls: 2 rows on mobile, 1 row on fullscreen */
+@media (max-width:899px){
+  #player-stage .controls{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px 10px;flex-wrap:nowrap}
+  #player-stage .controls .ctrl-row-progress{display:flex;align-items:center;gap:8px;width:100%;min-width:0}
+  #player-stage .controls .ctrl-row-progress #videoProgress{flex:1 1 auto;width:auto;min-width:0;margin:0}
+  #player-stage .controls .ctrl-row-progress #videoTime{flex:0 0 auto;margin:0;font-size:.78rem;white-space:nowrap;opacity:.9}
+  #player-stage .controls .ctrl-row-buttons{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;flex-wrap:nowrap;min-width:0}
+  #player-stage .controls .ctrl-row-buttons .ctrl{flex:0 0 36px;width:36px;height:36px;min-width:36px;padding:0}
+  #player-stage .controls .ctrl-row-buttons .play{flex:0 0 42px;width:42px;height:42px;min-width:42px}
+  #player-stage .controls .ctrl-row-buttons .vol{display:flex;align-items:center;gap:4px;flex:0 1 110px;min-width:72px;margin-left:auto}
+  #player-stage .controls .ctrl-row-buttons .vol input[type="range"]{width:100%;min-width:0}
+}
+
+/* Fullscreen: single row like PC */
+#player-stage:fullscreen .controls,
+:fullscreen #player-stage .controls{
+  display:flex !important;flex-direction:row !important;align-items:center !important;gap:8px !important;flex-wrap:nowrap !important;
+}
+#player-stage:fullscreen .controls .ctrl-row-progress,
+:fullscreen #player-stage .controls .ctrl-row-progress{display:flex;align-items:center;gap:8px;flex:1 1 320px;min-width:0;order:2}
+#player-stage:fullscreen .controls .ctrl-row-progress #videoProgress,
+:fullscreen #player-stage .controls .ctrl-row-progress #videoProgress{flex:1 1 auto;width:auto;min-width:0}
+#player-stage:fullscreen .controls .ctrl-row-buttons,
+:fullscreen #player-stage .controls .ctrl-row-buttons{display:contents}
+#player-stage:fullscreen .controls .ctrl-row-buttons .radio-record,
+#player-stage:fullscreen .controls .ctrl-row-buttons [data-action="shuffle"],
+#player-stage:fullscreen .controls .ctrl-row-buttons [data-action="previous"],
+#player-stage:fullscreen .controls .ctrl-row-buttons #play,
+#player-stage:fullscreen .controls .ctrl-row-buttons [data-action="next"],
+#player-stage:fullscreen .controls .ctrl-row-buttons [data-action="repeat"]{order:1}
+#player-stage:fullscreen .controls .ctrl-row-buttons .vol,
+#player-stage:fullscreen .controls .ctrl-row-buttons [data-action="fullscreen"]{order:3}

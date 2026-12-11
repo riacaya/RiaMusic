@@ -1,17 +1,17 @@
-import { initLocalData, fileSource, localLibrary } from "./app.js?v=20261211zk";
-import { renderHeader, renderPlayer, renderRail, renderRailHeader } from "./ui/player-view.js?v=20261211zk";
-import { LibraryPanel } from "./panels/library-panel.js?v=20261211zk";
-import { OverlayManager } from "./panels/overlay-manager.js?v=20261211zk";
-import { QueuePanel } from "./ui/queue-panel.js?v=20261211zk";
-import { AudioPlayer } from "./player/audio-player.js?v=20261211zk";
-import { loadMediaData } from "./data/data-loader.js?v=20261211zk";
-import { getWeather } from "./services/weather-service.js?v=20261211zk";
-import { restoreState, addRecent, addMp3Played, appState, saveState } from "./state.js?v=20261211zk";
-import { RADIO } from "./data/media-data.js?v=20261211zk";
-import { preferences } from "./preferences.js?v=20261211zk";
-import * as bridge from "./bridge/ria-bridge.js?v=20261211zk";
-import * as queue from "./queue.js?v=20261211zk";
-import { searchYouTube } from "./services/youtube-search.js?v=20261211zk";
+import { initLocalData, fileSource, localLibrary } from "./app.js?v=20261211zl";
+import { renderHeader, renderPlayer, renderRail, renderRailHeader } from "./ui/player-view.js?v=20261211zl";
+import { LibraryPanel } from "./panels/library-panel.js?v=20261211zl";
+import { OverlayManager } from "./panels/overlay-manager.js?v=20261211zl";
+import { QueuePanel } from "./ui/queue-panel.js?v=20261211zl";
+import { AudioPlayer } from "./player/audio-player.js?v=20261211zl";
+import { loadMediaData } from "./data/data-loader.js?v=20261211zl";
+import { getWeather } from "./services/weather-service.js?v=20261211zl";
+import { restoreState, addRecent, addMp3Played, appState, saveState } from "./state.js?v=20261211zl";
+import { RADIO } from "./data/media-data.js?v=20261211zl";
+import { preferences } from "./preferences.js?v=20261211zl";
+import * as bridge from "./bridge/ria-bridge.js?v=20261211zl";
+import * as queue from "./queue.js?v=20261211zl";
+import { searchYouTube } from "./services/youtube-search.js?v=20261211zl";
 
 const isApk = bridge.platform() === "android";
 if (isApk) document.body.classList.add("is-apk");
@@ -27,15 +27,10 @@ const sourceIcon = document.querySelector("#sourceIcon");
 cover.onerror = () => { if (cover.src !== fallbackArtwork) cover.src = fallbackArtwork; };
 sourceIcon.onerror = () => { if (sourceIcon.src !== fallbackArtwork) sourceIcon.src = fallbackArtwork; };
 
-const fullscreenButton = document.createElement("button");
-fullscreenButton.className = "ctrl"; fullscreenButton.dataset.action = "fullscreen"; fullscreenButton.textContent = "⛶";
-const videoProgress = document.createElement("input");
-videoProgress.type = "range"; videoProgress.id = "videoProgress"; videoProgress.min = "0"; videoProgress.max = "1000"; videoProgress.value = "0"; videoProgress.title = "Posisi video";
-const videoTime = document.createElement("span");
-videoTime.id = "videoTime"; videoTime.textContent = "00:00 / 00:00";
-const vol = document.querySelector("#player-stage .controls .vol");
-vol.before(videoTime, videoProgress);
-vol.after(fullscreenButton);
+const fullscreenButton = document.querySelector("#fullscreenBtn") || document.createElement("button");
+if (!fullscreenButton.id) { fullscreenButton.id = "fullscreenBtn"; fullscreenButton.className = "ctrl"; fullscreenButton.dataset.action = "fullscreen"; fullscreenButton.textContent = "⤢"; }
+const videoProgress = document.querySelector("#videoProgress");
+const videoTime = document.querySelector("#videoTime");
 const formatTime = seconds => { if (!Number.isFinite(seconds) || seconds < 0) return "00:00"; const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60); return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; };
 videoProgress.addEventListener("input", () => {
   const stage = document.querySelector("#player-stage");

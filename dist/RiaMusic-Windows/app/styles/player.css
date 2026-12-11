@@ -4,3 +4,23 @@
 .disc{position:absolute;top:22%;left:50%;transform:translateX(-50%);width:min(54vw,190px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,var(--accent2),var(--panel2) 70%,#050807);box-shadow:0 22px 60px #0006}.disc img{display:block;width:86%;height:86%;border-radius:50%;object-fit:cover;border:7px solid #fff2}
 .title{position:absolute;bottom:26%;left:6%;right:6%;margin:0;font-family:Georgia,serif;line-height:1.05;max-width:88%;text-align:center}.desc{position:absolute;bottom:20%;left:10%;right:10%;margin:0;color:var(--muted);max-width:82%;line-height:1.15;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .eq{position:absolute;bottom:90px;left:5%;right:5%;height:68px}.media{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:none}.controls{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 2px;background:transparent;border:none;border-radius:0;box-shadow:none;backdrop-filter:none;flex-wrap:nowrap}.ctrl{width:34px;height:34px;border-radius:50%;background:transparent;border:none;color:var(--text);text-shadow:0 1px 4px rgba(0,0,0,.45);cursor:pointer}.ctrl:hover{background:rgba(0,0,0,.18)}.play{width:46px;height:46px;background:var(--accent);color:#061006;font-size:1.1rem;text-shadow:none}.play:hover{background:var(--accent);filter:brightness(1.08)}.vol{display:flex;align-items:center;gap:4px;margin-left:auto}.icon-btn{width:44px;height:44px;border-radius:50%;background:var(--panel2);color:var(--accent)}
+
+
+/* control rows: single row by default (PC), split by mobile/fixes */
+.ctrl-row-progress,.ctrl-row-buttons{display:contents}
+#videoProgress{flex:1 1 120px;min-width:80px;width:auto;margin:0}
+#videoTime{font-size:.78rem;white-space:nowrap;opacity:.9}
+
+@media (min-width:900px){
+  /* PC control order */
+  .controls .radio-record{order:1}
+  .controls [data-action="shuffle"]{order:2}
+  .controls [data-action="previous"]{order:3}
+  .controls #play{order:4}
+  .controls [data-action="next"]{order:5}
+  .controls [data-action="repeat"]{order:6}
+  .controls #videoProgress{order:7;flex:1 1 160px}
+  .controls #videoTime{order:8}
+  .controls .vol{order:9;margin-left:0}
+  .controls [data-action="fullscreen"]{order:10;margin-left:0}
+}

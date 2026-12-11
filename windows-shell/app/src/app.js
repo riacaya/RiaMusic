@@ -1,7 +1,7 @@
-import { IndexedDbStorage } from "./storage/indexed-db-storage.js?v=20261211zk";
-import { BrowserFileSource } from "./storage/browser-file-source.js?v=20261211zk";
-import { LocalLibrary } from "./mp3/local-library.js?v=20261211zk";
-import { LocalPanelController } from "./mp3/local-panel.js?v=20261211zk";
+import { IndexedDbStorage } from "./storage/indexed-db-storage.js?v=20261211zl";
+import { BrowserFileSource } from "./storage/browser-file-source.js?v=20261211zl";
+import { LocalLibrary } from "./mp3/local-library.js?v=20261211zl";
+import { LocalPanelController } from "./mp3/local-panel.js?v=20261211zl";
 
 // Metadata memakai IndexedDB; preferensi kecil tetap bisa memakai localStorage.
 export const storage = new IndexedDbStorage();

@@ -1,8 +1,8 @@
-import { localLibrary, fileSource, storage } from "../app.js?v=20261211zj";
-import { RADIO, YT } from "../data/media-data.js?v=20261211zj";
-import { appState, toggleFavorite, saveState, savePlaylists } from "../state.js?v=20261211zj";
-import { setQueue, addToQueue } from "../queue.js?v=20261211zj";
-import { searchYouTube } from "../services/youtube-search.js?v=20261211zj";
+import { localLibrary, fileSource, storage } from "../app.js?v=20261211zk";
+import { RADIO, YT } from "../data/media-data.js?v=20261211zk";
+import { appState, toggleFavorite, saveState, savePlaylists } from "../state.js?v=20261211zk";
+import { setQueue, addToQueue } from "../queue.js?v=20261211zk";
+import { searchYouTube } from "../services/youtube-search.js?v=20261211zk";
 
 export class LibraryPanel {
   constructor(root) {
