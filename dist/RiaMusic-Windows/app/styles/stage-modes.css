@@ -1,2 +1,43 @@
-#player-stage[data-mode="youtube"] .now,#player-stage[data-mode="video"] .now{display:none}#player-stage[data-mode="youtube"] #yt,#player-stage[data-mode="video"] #video{display:block}#player-stage[data-mode="audio"] #yt,#player-stage[data-mode="audio"] #video{display:none}#player-stage[data-mode="audio"] .weather{display:none}#player-stage[data-mode="youtube"] .controls{display:none}#player-stage[data-mode="video"] .controls .ctrl:nth-child(1),#player-stage[data-mode="video"] .controls .ctrl:nth-child(2),#player-stage[data-mode="video"] .controls .ctrl:nth-child(4),#player-stage[data-mode="video"] .controls .ctrl:nth-child(5){display:none}
-#player-stage[data-mode="video"] .controls .ctrl{display:block}
+/* Single rule set for stage modes: radio | audio | youtube | video(local) */
+
+/* Base visibility */
+#player-stage #yt,#player-stage #video{display:none}
+#player-stage .now{display:flex}
+#player-stage .weather{display:none}
+#player-stage .eq{display:flex}
+
+/* Radio + MP3(Audio): show disc/title/desc/eq */
+#player-stage[data-mode="radio"] #yt,
+#player-stage[data-mode="radio"] #video,
+#player-stage[data-mode="audio"] #yt,
+#player-stage[data-mode="audio"] #video{display:none}
+
+/* YouTube: show iframe, hide now/eq/weather */
+#player-stage[data-mode="youtube"] #yt{display:block}
+#player-stage[data-mode="youtube"] .now,
+#player-stage[data-mode="youtube"] .eq,
+#player-stage[data-mode="youtube"] .weather{display:none !important}
+#player-stage[data-mode="youtube"] .controls{display:none}
+
+/* Local video: show video, keep title/desc overlay, hide eq/disc/weather */
+#player-stage[data-mode="video"] #video{display:block;background:#000}
+#player-stage[data-mode="video"] .disc,
+#player-stage[data-mode="video"] .eq,
+#player-stage[data-mode="video"] .weather{display:none !important}
+#player-stage[data-mode="video"] .now{display:block}
+#player-stage[data-mode="video"] .title,
+#player-stage[data-mode="video"] .desc{
+  left:14px;right:14px;text-align:left;max-width:none;
+  text-shadow:0 2px 10px rgba(0,0,0,.75);
+  z-index:2;
+}
+#player-stage[data-mode="video"] .title{bottom:86px;font-size:clamp(1rem,2.2vw,1.35rem);line-height:1.2}
+#player-stage[data-mode="video"] .desc{bottom:66px;font-size:.82rem}
+
+/* Video controls: show only relevant buttons (play/prev/next/volume/fullscreen/progress/time) */
+#player-stage[data-mode="video"] .controls .radio-record,
+#player-stage[data-mode="video"] .controls [data-action="shuffle"],
+#player-stage[data-mode="video"] .controls [data-action="repeat"]{display:none !important}
+
+/* Ensure video fills stage */
+#player-stage[data-mode="video"] #video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
