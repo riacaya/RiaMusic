@@ -77,7 +77,7 @@ export class QueuePanel {
     }).join("");
 
     const actions = this.activeTab === "queue"
-      ? `<button type="button" class="queue-action" data-q-clear ${canClear ? "" : "disabled"} aria-label="Kosongkan" title="Kosongkan">🗑</button><button type="button" class="queue-action" data-q-save ${canSave ? "" : "disabled"} aria-label="Simpan" title="Simpan">💾</button>`
+      ? `<button type="button" class="queue-action" data-q-save ${canSave ? "" : "disabled"} aria-label="Simpan" title="Simpan">💾</button><button type="button" class="queue-action" data-q-clear ${canClear ? "" : "disabled"} aria-label="Kosongkan" title="Kosongkan">🗑</button>`
       : `<button type="button" class="queue-action" data-q-clear ${canClear ? "" : "disabled"} aria-label="Bersihkan" title="Bersihkan">🗑</button>`;
 
     const panelHeader = isMobilePanel ? `<header class="panel-head panel-header queue-panel-header"><button type="button" data-q-close class="panel-close" aria-label="Tutup">&larr;</button><h2>${this.tabLabel(this.activeTab)}</h2><span class="panel-title-icon panel-title-icon-mobile" aria-hidden="true">${this.tabIcon(this.activeTab)}</span></header>` : "";
