@@ -101,6 +101,9 @@ export async function restoreState() {
   if (!Array.isArray(appState.favorites)) appState.favorites = [];
   appState.recent = await uds.readJson("recent.json", []);
   if (!Array.isArray(appState.recent)) appState.recent = [];
+  const cleanedRecent = appState.recent.filter(isRestorableRecent);
+  if (cleanedRecent.length !== appState.recent.length) { appState.recent = cleanedRecent; try { await uds.writeJson("recent.json", appState.recent); } catch {} }
+  else { appState.recent = cleanedRecent; }
   appState.playlists = await readPlaylistDir();
   if (!Array.isArray(appState.playlists)) appState.playlists = [];
   appState.mp3Played = await uds.readJson("mp3-played.json", []);
@@ -119,6 +122,15 @@ export async function restorePlaylists() {
   await migrateLegacy();
   appState.playlists = await readPlaylistDir();
   if (!Array.isArray(appState.playlists)) appState.playlists = [];
+  // bersihkan item blob: yang tidak bisa diputar setelah restart
+  let changed = false;
+  appState.playlists = appState.playlists.map(pl => {
+    const items = Array.isArray(pl?.items) ? pl.items : [];
+    const clean = items.filter(isRestorableRecent);
+    if (clean.length !== items.length) changed = true;
+    return { ...pl, items: clean };
+  });
+  if (changed) { try { await savePlaylists(); } catch {} }
   return appState.playlists;
 }
 
@@ -128,10 +140,11 @@ export async function savePlaylists() {
 }
 
 export async function createPlaylist(name, items = []) {
+  const cleanItems = (Array.isArray(items) ? items : []).filter(isRestorableRecent).map(x => ({ ...x }));
   const playlist = {
     id: `pl-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     name: name || "Playlist Baru",
-    items: Array.isArray(items) ? items : [],
+    items: cleanItems,
     createdAt: Date.now()
   };
   appState.playlists = [playlist, ...(appState.playlists || [])];
@@ -167,8 +180,15 @@ export async function toggleFavorite(item) {
   await uds.writeJson("Favorite.json", appState.favorites);
 }
 
+export function isRestorableRecent(item){
+  const uri = String(item?.uri || item?.url || item?.path || item?.src || "");
+  if (uri.startsWith("blob:")) return false;
+  return true;
+}
 export async function addRecent(item) {
   const key = item.id || item.title;
+  if (!key) return;
+  if (!isRestorableRecent(item)) return;
   appState.recent = [item, ...appState.recent.filter(x => (x.id || x.title) !== key)].slice(0, 12);
   await uds.writeJson("recent.json", appState.recent);
 }

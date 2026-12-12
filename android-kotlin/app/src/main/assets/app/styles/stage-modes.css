@@ -40,4 +40,4 @@
 #player-stage[data-mode="video"] .controls [data-action="repeat"]{display:none !important}
 
 /* Ensure video fills stage */
-#player-stage[data-mode="video"] #video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#player-stage[data-mode="video"] #video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;background:#000}

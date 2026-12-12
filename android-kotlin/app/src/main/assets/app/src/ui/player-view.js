@@ -30,7 +30,7 @@ export function renderPlayer(root) {
     <div class="source-info" id="sourceInfo"><img id="sourceIcon" alt=""><div><strong id="sourceTitle"></strong><small id="sourceDesc"></small></div></div>
     <div class="now"><div class="weather" id="weather"><div id="city">Detecting location</div><div><span id="weatherText">Loading weather</span> <span id="clock">--:--</span></div></div>
       <div class="disc"><img id="cover" alt="cover" src="./src/assets/ria-music.svg"></div>
-      <h2 class="title" id="title">RiaMusic</h2><p class="desc" id="desc">Ready to play</p><div class="eq" id="eq">${Array.from({length:96},(_,i)=>`<span style="--n:${i}"></span>`).join("")}</div>
+      <h2 class="title" id="title">RiaMusic</h2><p class="desc" id="desc">Ready to play</p><div class="eq" id="eq"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </div>
     <div class="controls">
   <div class="ctrl-row ctrl-row-progress">

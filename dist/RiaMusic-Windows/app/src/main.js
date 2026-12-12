@@ -93,7 +93,14 @@ function switchSource(mode) {
 getWeather().then(w => { document.querySelector("#city").textContent = w.city; document.querySelector("#weatherText").textContent = `Weather ${w.temperature}°C`; }).catch(() => { document.querySelector("#city").textContent = "Location unavailable"; document.querySelector("#weatherText").textContent = "Weather unavailable"; });
 
 const mediaData = await loadMediaData();
-const audioPlayer = new AudioPlayer(document.querySelector("#audio"), { playButton: document.querySelector("#play"), bars: [...document.querySelectorAll("#eq span")] });
+const audioPlayer = new AudioPlayer(document.querySelector("#audio"), { playButton: document.querySelector("#play"), container: document.querySelector("#eq"), bars: [...document.querySelectorAll("#eq span")], getActiveMedia: () => {
+  const mode = document.querySelector("#player-stage")?.dataset.mode;
+  if (mode === "radio") return document.querySelector("#streamAudio");
+  if (mode === "video") return document.querySelector("#video");
+  return document.querySelector("#audio");
+}, getExternalAnalyser: () => window.__riaRadioRecorder?.getAnalyser?.() || null });
+document.querySelector("#streamAudio").addEventListener("playing", () => { audioPlayer.startVisualiser(); audioPlayer.attachMedia(document.querySelector("#streamAudio")); audioPlayer.resumeContext?.(); });
+document.querySelector("#audio").addEventListener("playing", () => { audioPlayer.startVisualiser(); audioPlayer.resumeContext?.(); });
 
 const radioRecorderMod = await import("./player/radio-recorder.js?v=20261211t");
 radioRecorderMod.loadRecordings().catch(() => {});
@@ -175,17 +182,48 @@ async function playLocalEntry(entry) {
   audioPlayer.playFile(localFile).catch(() => { document.querySelector("#desc").textContent = "MP3 tidak dapat diputar"; });
 }
 
+async function playStreamAudio(el, url) {
+  // Coba dengan CORS agar analyser bisa baca audio radio. Jika gagal, fallback tanpa CORS.
+  el.pause();
+  el.__corsRetry = true;
+  el.crossOrigin = "anonymous";
+  el.src = url;
+  el.load();
+  try {
+    await el.play();
+    el.__corsRetry = false;
+    return true;
+  } catch (e) {
+    try {
+      el.pause();
+      el.removeAttribute("crossorigin");
+      el.crossOrigin = null;
+      el.src = url;
+      el.load();
+      await el.play();
+      el.__corsRetry = false;
+      return true;
+    } catch (e2) {
+      el.__corsRetry = false;
+      return false;
+    }
+  }
+}
+
 async function playRadioItem(item) {
   await addRecent({ ...item, type: "radio" }); remember("media", { type: "radio", item });
   setArtwork(item);
   switchSource("radio");
   const radio = document.querySelector("#streamAudio");
   prepareRadioAnalyser();
+  audioPlayer.startVisualiser();
+  audioPlayer.attachMedia(radio);
   radioRecorderMod.resume();
-  radio.src = item.stream; radio.load();
   radio.volume = Number(document.querySelector("#volume").value) / 100;
   radio.autoplay = true;
-  radio.play().then(() => document.querySelector("#player-stage").classList.add("playing")).catch(() => { document.querySelector("#player-stage").classList.remove("playing"); document.querySelector("#desc").textContent = "Tekan tombol Play untuk memulai radio"; });
+  const ok = await playStreamAudio(radio, item.stream);
+  if (ok) document.querySelector("#player-stage").classList.add("playing");
+  else { document.querySelector("#player-stage").classList.remove("playing"); document.querySelector("#desc").textContent = "Tekan tombol Play untuk memulai radio"; }
   document.querySelector("#title").textContent = item.title;
   document.querySelector("#desc").textContent = item.desc || "";
   document.querySelector("#sourceInfo").classList.add("source-hidden");
@@ -343,7 +381,7 @@ function playUrl(url) {
   document.querySelector("#audio").pause(); document.querySelector("#streamAudio").pause(); document.querySelector("#video").pause();
   const isVideo = /\.(mp4|webm|ogv|mov|m3u8)(\?|#|$)/i.test(url) || /(youtube\.com|youtu\.be|\/video(?:\/|\?|$))/i.test(url);
   if (isVideo) { switchSource("video"); const video = document.querySelector("#video"); video.src = url; video.load(); video.play().catch(() => {}); document.querySelector("#title").textContent = "Video URL"; document.querySelector("#desc").textContent = url; showSourceInfo({ title: "Video URL", desc: url }); }
-  else { switchSource("audio"); const audio = document.querySelector("#streamAudio"); audio.src = url; audio.load(); audio.play().catch(() => {}); document.querySelector("#title").textContent = "Audio URL"; document.querySelector("#desc").textContent = url; }
+  else { switchSource("audio"); const audio = document.querySelector("#streamAudio"); audioPlayer.startVisualiser(); audioPlayer.attachMedia(audio); playStreamAudio(audio, url).catch(() => {}); document.querySelector("#title").textContent = "Audio URL"; document.querySelector("#desc").textContent = url; }
 }
 
 // Controls: next/prev/shuffle using queue

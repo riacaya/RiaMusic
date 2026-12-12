@@ -8,8 +8,8 @@
 #player-stage[data-mode="radio"] .desc{top:70%;bottom:auto;margin:0}
 #player-stage[data-mode="radio"] .title,#player-stage[data-mode="radio"] .desc,#player-stage[data-mode="audio"] .title,#player-stage[data-mode="audio"] .desc{left:0;right:0;width:100%;text-align:center}
 #player-stage[data-mode="radio"] .disc,#player-stage[data-mode="audio"] .disc{top:42%;left:50%;transform:translate(-50%,-50%)}
-#player-stage[data-mode="radio"] .eq{left:7%;right:7%;bottom:10%;height:54px}
-#player-stage[data-mode="radio"] .eq,#player-stage[data-mode="audio"] .eq{left:8px;right:8px}
+
+
 #player-stage[data-mode="audio"] .title{bottom:25%}
 #player-stage[data-mode="audio"] .desc{bottom:18%}
 #player-stage[data-mode="audio"] .weather{display:block}
@@ -45,7 +45,7 @@
 }
 @media (min-width:900px){
   #player-stage[data-mode="radio"] .disc,#player-stage[data-mode="audio"] .disc{top:42%;left:50%;transform:translate(-50%,-50%)}
-  #player-stage[data-mode="radio"] .eq,#player-stage[data-mode="audio"] .eq{left:10%;right:10%;height:78px}
+  
 }
 
 /* Unified overlay/panel header rule */

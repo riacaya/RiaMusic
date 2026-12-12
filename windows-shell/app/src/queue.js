@@ -23,13 +23,19 @@ export function getItems() { return items; }
 export function getIndex() { return index; }
 export function getCurrent() { return index >= 0 ? items[index] : null; }
 
+function isRestorableItem(it){
+  const uri = String(it?.uri || it?.url || it?.path || it?.src || "");
+  if (uri.startsWith("blob:")) return false;
+  return true;
+}
 export async function restoreQueue() {
   try {
     const saved = await queueStorage.get("queue", null);
     if (saved && Array.isArray(saved.items)) {
-      items = saved.items;
+      items = saved.items.filter(isRestorableItem);
       index = Number.isInteger(saved.index) ? saved.index : (items.length ? 0 : -1);
       if (index < 0 || index >= items.length) index = items.length ? 0 : -1;
+      persist();
     }
   } catch {}
   notify();

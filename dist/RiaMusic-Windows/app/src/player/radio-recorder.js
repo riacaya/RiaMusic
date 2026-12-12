@@ -47,13 +47,15 @@ export function setAutoStopMs(ms) {
 }
 export function getAutoStopMs() { return autoStopMs; }
 
+export function getAnalyser(){ return analyser; }
+export function getAudioContext(){ return audioCtx; }
 export function prepare(streamAudioEl, bars) {
   if (analyser) return true;
   try {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
     audioCtx = new AC();
     analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 64;
+    analyser.fftSize = 128;
     analyser.smoothingTimeConstant = .72;
     sourceNode = audioCtx.createMediaElementSource(streamAudioEl);
     sourceNode.connect(analyser);
@@ -61,17 +63,7 @@ export function prepare(streamAudioEl, bars) {
     destination = audioCtx.createMediaStreamDestination();
     analyser.connect(destination);
     frequency = new Uint8Array(analyser.frequencyBinCount);
-    const draw = () => {
-      try {
-        const stage = document.querySelector("#player-stage");
-        if (analyser && stage?.dataset.mode === "radio" && !streamAudioEl.paused) {
-          analyser.getByteFrequencyData(frequency);
-          (bars || []).forEach((bar, i) => { const group = i < 48 ? Math.floor(i / 3) : 15 - Math.floor((i - 48) / 3), side = 1.15 - (group / 15) * .6; bar.style.height = `${Math.min(150, 12 + (frequency[group % frequency.length] || 0) * .57 * side)}px`; });
-        } else if (stage?.dataset.mode === "radio") (bars || []).forEach(bar => bar.style.height = "12px");
-      } catch {}
-      requestAnimationFrame(draw);
-    };
-    draw();
+    // Visualizer digambar oleh AudioPlayer tunggal (hindari konflik/double draw)
     emit();
     return true;
   } catch { return false; }
