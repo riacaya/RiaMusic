@@ -1,17 +1,17 @@
-import { initLocalData, fileSource, localLibrary } from "./app.js?v=20261211zn";
-import { renderHeader, renderPlayer, renderRail, renderRailHeader } from "./ui/player-view.js?v=20261211zn";
-import { LibraryPanel } from "./panels/library-panel.js?v=20261211zn";
-import { OverlayManager } from "./panels/overlay-manager.js?v=20261211zn";
-import { QueuePanel } from "./ui/queue-panel.js?v=20261211zn";
-import { AudioPlayer } from "./player/audio-player.js?v=20261211zn";
-import { loadMediaData } from "./data/data-loader.js?v=20261211zn";
-import { getWeather } from "./services/weather-service.js?v=20261211zn";
-import { restoreState, addRecent, addMp3Played, appState, saveState } from "./state.js?v=20261211zn";
-import { RADIO } from "./data/media-data.js?v=20261211zn";
-import { preferences } from "./preferences.js?v=20261211zn";
-import * as bridge from "./bridge/ria-bridge.js?v=20261211zn";
-import * as queue from "./queue.js?v=20261211zn";
-import { searchYouTube } from "./services/youtube-search.js?v=20261211zn";
+import { initLocalData, fileSource, localLibrary } from "./app.js?v=20261211zo";
+import { renderHeader, renderPlayer, renderRail, renderRailHeader } from "./ui/player-view.js?v=20261211zo";
+import { LibraryPanel } from "./panels/library-panel.js?v=20261211zo";
+import { OverlayManager } from "./panels/overlay-manager.js?v=20261211zo";
+import { QueuePanel } from "./ui/queue-panel.js?v=20261211zo";
+import { AudioPlayer } from "./player/audio-player.js?v=20261211zo";
+import { loadMediaData } from "./data/data-loader.js?v=20261211zo";
+import { getWeather } from "./services/weather-service.js?v=20261211zo";
+import { restoreState, addRecent, addMp3Played, appState, saveState } from "./state.js?v=20261211zo";
+import { RADIO } from "./data/media-data.js?v=20261211zo";
+import { preferences } from "./preferences.js?v=20261211zo";
+import * as bridge from "./bridge/ria-bridge.js?v=20261211zo";
+import * as queue from "./queue.js?v=20261211zo";
+import { searchYouTube } from "./services/youtube-search.js?v=20261211zo";
 
 const isApk = bridge.platform() === "android";
 if (isApk) document.body.classList.add("is-apk");
@@ -32,17 +32,39 @@ if (!fullscreenButton.id) { fullscreenButton.id = "fullscreenBtn"; fullscreenBut
 const videoProgress = document.querySelector("#videoProgress");
 const videoTime = document.querySelector("#videoTime");
 const formatTime = seconds => { if (!Number.isFinite(seconds) || seconds < 0) return "00:00"; const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60); return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; };
+let progressSeeking = false;
+const activeProgressMedia = () => { const stage = document.querySelector("#player-stage"); return stage?.dataset.mode === "video" ? document.querySelector("#video") : document.querySelector("#audio"); };
+const setProgressTimeText = (cur, dur) => { videoTime.textContent = `${formatTime(cur)} / ${formatTime(dur)}`; };
+videoProgress.addEventListener("pointerdown", () => { progressSeeking = true; });
+videoProgress.addEventListener("pointerup", () => { progressSeeking = false; });
+videoProgress.addEventListener("touchstart", () => { progressSeeking = true; }, { passive: true });
+videoProgress.addEventListener("touchend", () => { progressSeeking = false; });
 videoProgress.addEventListener("input", () => {
-  const stage = document.querySelector("#player-stage");
-  const media = stage?.dataset.mode === "video" ? document.querySelector("#video") : document.querySelector("#audio");
-  if (media?.duration) media.currentTime = (Number(videoProgress.value) / 1000) * media.duration;
+  progressSeeking = true;
+  const media = activeProgressMedia();
+  const dur = Number(media?.duration);
+  if (Number.isFinite(dur) && dur > 0) setProgressTimeText((Number(videoProgress.value) / 1000) * dur, dur);
 });
-document.querySelector("#video").addEventListener("timeupdate", () => { const video = document.querySelector("#video"); if (video.duration) { videoProgress.value = String(Math.round(video.currentTime / video.duration * 1000)); videoTime.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`; } });
-const syncAudioProgress = () => { const audio = document.querySelector("#audio"); if (audio.duration) { videoProgress.value = String(Math.round(audio.currentTime / audio.duration * 1000)); videoTime.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`; } };
+const commitProgressSeek = () => {
+  const media = activeProgressMedia();
+  const dur = Number(media?.duration);
+  if (Number.isFinite(dur) && dur > 0) media.currentTime = (Number(videoProgress.value) / 1000) * dur;
+  progressSeeking = false;
+};
+videoProgress.addEventListener("change", commitProgressSeek);
+videoProgress.addEventListener("pointercancel", () => { progressSeeking = false; });
+document.querySelector("#video").addEventListener("timeupdate", () => { if (progressSeeking) return; const video = document.querySelector("#video"); const dur = Number(video.duration); if (Number.isFinite(dur) && dur > 0) { videoProgress.value = String(Math.round((video.currentTime / dur) * 1000)); setProgressTimeText(video.currentTime, dur); } });
+const syncAudioProgress = () => { if (progressSeeking) return; const audio = document.querySelector("#audio"); const dur = Number(audio.duration); if (Number.isFinite(dur) && dur > 0) { videoProgress.value = String(Math.round((audio.currentTime / dur) * 1000)); setProgressTimeText(audio.currentTime, dur); } };
 document.querySelector("#audio").addEventListener("timeupdate", syncAudioProgress);
-document.querySelector("#audio").addEventListener("loadedmetadata", () => { videoProgress.value = "0"; videoTime.textContent = `00:00 / ${formatTime(document.querySelector("#audio").duration)}`; });
+document.querySelector("#audio").addEventListener("loadedmetadata", () => { if (progressSeeking) return; videoProgress.value = "0"; const dur = Number(document.querySelector("#audio").duration); videoTime.textContent = `00:00 / ${formatTime(Number.isFinite(dur)?dur:0)}`; });
 document.querySelector("#streamAudio").addEventListener("playing", () => { videoProgress.value = "0"; videoTime.textContent = "LIVE"; });
-document.addEventListener("fullscreenchange", () => { fullscreenButton.textContent = document.fullscreenElement ? "×" : "⛶"; });
+const setFullscreenOrientation = (orientation) => { try { const api = screen.orientation; if (api && api.lock) return api.lock(orientation).catch(() => {}); } catch {} };
+const restorePortraitOrientation = () => { try { const api = screen.orientation; if (!api) return; if (api.lock) api.lock("portrait").catch(() => { try { api.unlock && api.unlock(); } catch {} }); else if (api.unlock) api.unlock(); } catch {} };
+document.addEventListener("fullscreenchange", () => {
+  fullscreenButton.textContent = document.fullscreenElement ? "⤡" : "⤢";
+  if (document.fullscreenElement) setFullscreenOrientation("landscape");
+  else restorePortraitOrientation();
+});
 
 await initLocalData();
 await restoreState();
@@ -343,8 +365,15 @@ document.querySelector("#player-stage").addEventListener("click", event => {
   }
   if (button.dataset.action === "fullscreen") {
     event.stopImmediatePropagation();
-    if (document.fullscreenElement) document.exitFullscreen?.();
-    else document.querySelector("#player-stage").requestFullscreen?.();
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.();
+    } else {
+      const el = document.querySelector("#player-stage");
+      const p = el?.requestFullscreen?.();
+      if (p && p.then) p.then(() => setFullscreenOrientation("landscape")).catch(() => {});
+      else setFullscreenOrientation("landscape");
+    }
+    return;
   }
   const items = queue.getItems();
   if ((button.dataset.action === "next" || button.dataset.action === "previous" || button.dataset.action === "shuffle") && items.length) {
