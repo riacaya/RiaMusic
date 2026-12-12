@@ -1,4 +1,4 @@
-import { preferences } from "../preferences.js?v=20261211zo";
+import { preferences } from "../preferences.js?v=20261211zv";
 
 const views = { about: ["About", "Informasi aplikasi RiaMusic"] };
 const isDesktopPanel = () => typeof window !== "undefined" && window.matchMedia("(min-width:900px)").matches;
@@ -17,22 +17,18 @@ function renderPanelView(name) {
 
 function renderGuideView() {
   const content = `
-    <section class="guide-section"><h3>Tambah &amp; Putar</h3><ul>
-      <li><b>+ Tambah:</b> pilih file audio/video lokal dari perangkat.</li>
-      <li><b>URL:</b> putar tautan audio atau video (stream).</li>
-      <li><b>Playlist:</b> buka tab YT, Radio, MP3 (playlist tersimpan), Video, Favorit, atau Recent lalu pilih item untuk diputar.</li>
+    <section class="guide-section"><h3>Putar</h3><ul>
+      <li><b>+ Tambah:</b> pilih file audio/video lokal.</li>
+      <li><b>URL:</b> putar link audio/video.</li>
+      <li><b>Playlist:</b> pilih item dari YT/Radio/MP3/Video/Favorit/Recent.</li>
     </ul></section>
     <section class="guide-section"><h3>Daftar Putar</h3><ul>
-      <li>Lihat antrian lagu yang aktif, cari, lompat ke item, <b>Kosongkan</b>, atau <b>Simpan</b> sebagai playlist.</li>
+      <li>Lihat antrian, lompat item, <b>Kosongkan</b>, atau <b>Simpan</b>.</li>
     </ul></section>
-    <section class="guide-section"><h3>Playlist &amp; Koleksi</h3><ul>
-      <li>Kelola daftar YT/Radio/Video, simpan daftar putar ke tab <b>MP3</b>, tandai <b>Favorit</b>, dan akses <b>Recent</b> (riwayat putar).</li>
-      <li>Gunakan mode <b>Pilih</b>/hapus untuk mengelola item.</li>
-    </ul></section>
-    <section class="guide-section"><h3>Kontrol &amp; Lainnya</h3><ul>
-      <li>Play/Pause, Next/Prev, Shuffle/Repeat, volume/mute, dan <b>Record Radio</b> saat memutar radio.</li>
-      <li><b>Settings:</b> tema, bahasa, volume, equalizer, dan timer tidur.</li>
-      <li><b>Auto-play:</b> saat aplikasi dibuka, daftar putar dimuat dari Recent (instalasi pertama boleh kosong).</li>
+    <section class="guide-section"><h3>Koleksi &amp; Kontrol</h3><ul>
+      <li>Kelola YT/Radio/Video, simpan ke <b>MP3</b>, <b>Favorit</b>, <b>Recent</b>.</li>
+      <li>Play/Next/Prev, Shuffle/Repeat, Volume, <b>Record Radio</b>.</li>
+      <li><b>Settings:</b> tema, bahasa, equalizer, timer tidur.</li>
     </ul></section>`;
   return `<div class="panel-shell guide-panel">${panelHeader("📖", "Panduan")}<div class="body-card guide-body">${content}</div></div>`;
 }

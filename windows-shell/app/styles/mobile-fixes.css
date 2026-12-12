@@ -105,3 +105,52 @@ body.is-apk .rail-drawer-header .rail-drawer-close{width:32px;height:32px;border
 #player-stage:fullscreen .controls .ctrl-row-buttons [data-action="repeat"]{order:1}
 #player-stage:fullscreen .controls .ctrl-row-buttons .vol,
 #player-stage:fullscreen .controls .ctrl-row-buttons [data-action="fullscreen"]{order:3}
+
+
+/* HP: semua panel fullscreen (kecuali menu drawer kanan) */
+@media (max-width:899px){
+  #panel-root,#overlay-root{
+    inset:0 !important;
+    padding:0 !important;
+    margin:0 !important;
+    align-items:stretch !important;
+    justify-content:stretch !important;
+  }
+  #panel-root .panel-shell,
+  #overlay-root .panel-shell{
+    width:100% !important;
+    max-width:none !important;
+    height:100dvh !important;
+    max-height:100dvh !important;
+    margin:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+  }
+  #queue-panel{
+    inset:0 !important;
+    padding:0 !important;
+    margin:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    width:100% !important;
+    max-width:none !important;
+    height:100dvh !important;
+    max-height:100dvh !important;
+    background:var(--panel) !important;
+  }
+  #queue-panel .queue-shell{
+    height:100% !important;
+    max-height:100dvh !important;
+    border:0 !important;
+    border-radius:0 !important;
+  }
+  /* menu drawer tetap drawer kanan, bukan fullscreen */
+  #app-rail{
+    width:min(320px,86vw) !important;
+    max-width:86vw !important;
+    height:auto !important;
+    inset:0 0 0 auto !important;
+    border-radius:0 !important;
+  }
+}

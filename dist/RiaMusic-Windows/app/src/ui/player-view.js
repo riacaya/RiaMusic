@@ -14,10 +14,10 @@ export function renderRail(root) {
     <button class="rail-btn" data-action="add-local" title="Tambah file lokal" aria-label="Tambah file lokal"><span class="rail-icon">+</span><span class="rail-label">Tambah</span></button>
     <button class="rail-btn" data-action="load-radio" title="Radio" aria-label="Radio"><span class="rail-icon">&#128251;</span><span class="rail-label">Radio</span></button>
     <button class="rail-btn" data-action="load-yt" title="YouTube" aria-label="YouTube"><span class="rail-icon">&#9654;</span><span class="rail-label">YouTube</span></button>
+    <button class="rail-btn" data-open="overlay" data-overlay="url" title="URL" aria-label="URL"><span class="rail-icon">&#128279;</span><span class="rail-label">URL</span></button>
     <button class="rail-btn" data-open="library" data-tab="mp3" title="Playlist" aria-label="Playlist"><span class="rail-icon">&#127925;</span><span class="rail-label">Playlist</span></button>
     <button class="rail-btn" data-open="overlay" data-overlay="settings" title="Settings" aria-label="Settings"><span class="rail-icon">&#9881;</span><span class="rail-label">Settings</span></button>
     <button class="rail-btn desktop-record" data-open="overlay" data-overlay="record" title="Record" aria-label="Record"><span class="rail-icon">&#9210;</span><span class="rail-label">Record</span></button>
-    <button class="rail-btn" data-open="overlay" data-overlay="url" title="URL" aria-label="URL"><span class="rail-icon">&#128279;</span><span class="rail-label">URL</span></button>
     <button class="rail-btn" data-open="overlay" data-overlay="guide" title="Panduan" aria-label="Panduan"><span class="rail-icon">&#128214;</span><span class="rail-label">Panduan</span></button>
     <button class="rail-btn" data-open="overlay" data-overlay="about" title="About" aria-label="About"><span class="rail-icon">&#8505;</span><span class="rail-label">About</span></button>
   </div>`;

@@ -5,3 +5,7 @@ body{letter-spacing:-.01em;font-weight:400}
 .brand h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.035em}
 .brand p{letter-spacing:.08em}
 .panel-hint,.media-row small,.source-info small{letter-spacing:0}
+
+/* UI policy (last-loaded): sudut kotak, icon tetap bulat */
+*{border-radius:0 !important}
+.icon-btn,.ctrl,.panel-close,.rail-drawer-close,.queue-action,.header-search-btn,[data-q-close],.rail-menu-toggle,#fullscreenBtn,.panel-add,.apk-rail-btn,.mobile-search-btn,#app-header .top-actions .icon-btn,#app-header .top-actions .language-toggle,.language-toggle,.disc,.disc img,.source-info img,.play{border-radius:50% !important}

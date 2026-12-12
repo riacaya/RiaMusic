@@ -1,5 +1,5 @@
-import { subscribe, getState, clearQueue, setIndex, saveQueueAsPlaylist, setQueue, removeFromQueue } from "../queue.js?v=20261211zo";
-import { appState, saveState, toggleFavorite } from "../state.js?v=20261211zo";
+import { subscribe, getState, clearQueue, setIndex, saveQueueAsPlaylist, setQueue, removeFromQueue } from "../queue.js?v=20261211zv";
+import { appState, saveState, toggleFavorite } from "../state.js?v=20261211zv";
 
 export class QueuePanel {
   constructor(root, headerRoot = null) {
